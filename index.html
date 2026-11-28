@@ -228,6 +228,86 @@ html[data-theme="dark"] .search-overlay{background:rgba(17,17,24,.97)}
 }
 .turnstile-message.error{color:var(--bad)}
 .turnstile-message.success{color:var(--good)}
+
+/* ============================================================
+   VERSION 6 — lisibilité tablette + finitions professionnelles
+   ============================================================ */
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;line-height:1.5}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h2,.tagline{text-wrap:balance}
+
+/* Barre du haut collée, légèrement translucide */
+.topbar{position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--surface) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+
+/* Suggestions : directement sous la barre de recherche */
+.search-anchor{position:relative}
+.searchbox{scroll-margin-top:92px}
+.suggestions{
+ top:calc(100% + 8px);left:0;right:0;z-index:30;
+ padding:0 14px 14px;border-radius:20px;
+ max-height:var(--sugg-max,min(60vh,460px));
+ overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+ box-shadow:0 18px 50px rgba(54,48,100,.16)
+}
+.suggestion-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 -14px;padding:11px 14px 9px;background:var(--surface);border-bottom:1px solid var(--line)}
+.suggestion-bar span{font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.suggestion-close{border:0;background:var(--surface2);color:var(--text);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;min-height:40px}
+.suggestion-close:hover,.suggestion-close:focus-visible{background:var(--soft)}
+.suggestion-heading{padding:14px 6px 9px;font-size:12px}
+.suggestion-group{gap:9px;padding:0 0 8px}
+.suggestion-chip{font-size:15px;padding:10px 15px;min-height:44px}
+.suggestion-row{padding:12px 10px;min-height:56px}
+.suggestion-row strong{font-size:16px}
+.suggestion-row small{font-size:13px}
+.suggestion-kind{font-size:11px;padding:5px 8px}
+.suggestion-empty{font-size:14px;padding:16px 6px}
+
+/* Bandeau de confiance */
+.trust-strip{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;color:var(--muted);font-size:14px;font-weight:500}
+.trust-strip li{display:flex;align-items:center;gap:8px}
+.trust-strip li span{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--soft);color:var(--accent);font-size:12px;font-weight:800}
+.hero-foot{max-width:560px;line-height:1.6}
+
+/* Cartes plus vivantes */
+.discovery-card,.result-card,.shop-item{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.discovery-card:hover,.result-card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.result-card h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+.hint{transition:border-color .15s,color .15s,background .15s}
+.hint:hover{background:var(--soft)}
+
+/* Pied de page */
+.footer{padding:34px 20px 40px;font-size:13px}
+.footer strong{color:var(--text);font-family:"Playfair Display",serif;font-size:16px;letter-spacing:-.5px}
+.footer-sub{display:block;margin-top:6px}
+
+/* Tablettes et écrans tactiles : tout est plus grand, plus facile à lire et à toucher */
+@media(max-width:1100px),(pointer:coarse){
+ .hint{font-size:16px;padding:12px 18px;min-height:46px}
+ .hero-foot{font-size:15px}
+ .trust-strip{font-size:15px}
+ .discovery-card h3,.shop-item h3{font-size:19px}
+ .discovery-card p,.shop-item p{font-size:16px}
+ .section-count,.status,.modal-note,.field label,.turnstile-message{font-size:14px}
+ .result-card h3{font-size:21px}
+ .result-card p{font-size:16px;line-height:1.7}
+ .result-source,.result-score{font-size:13px}
+ .result-card .result-domain,.result-domain{font-size:14px}
+ .soft-btn,.text-btn,.primary-btn{min-height:46px;font-size:15px}
+ .icon-btn{width:46px;height:46px}
+ .field input{font-size:16px;padding:14px}
+ .suggestion-bar span{font-size:13px}
+ .suggestion-heading{font-size:13px}
+ .suggestion-chip{font-size:17px;padding:12px 17px;min-height:48px}
+ .suggestion-row{padding:14px 12px;min-height:62px}
+ .suggestion-row strong{font-size:18px}
+ .suggestion-row small{font-size:15px;line-height:1.45}
+ .suggestion-kind{font-size:12px;padding:6px 10px}
+ .suggestion-empty{font-size:16px}
+ .suggestion-close{font-size:16px;min-height:44px;padding:9px 16px}
+ .footer{font-size:14px}
+}
 </style>
 </head>
 
@@ -249,7 +329,7 @@ html[data-theme="dark"] .search-overlay{background:rgba(17,17,24,.97)}
  </button>
 
  <div class="top-actions">
-  <button class="icon-btn" id="themeButton" aria-label="Changer le thème" title="Changer le thème">Th</button>
+  <button class="icon-btn" id="themeButton" aria-label="Changer le thème" title="Changer le thème">☾</button>
   <div id="signedOutActions">
    <button class="soft-btn" id="openAuth">Connexion</button>
   </div>
@@ -315,9 +395,13 @@ html[data-theme="dark"] .search-overlay{background:rgba(17,17,24,.97)}
  <p class="tagline" id="rotatingTagline" aria-live="polite">Le moteur de recherche dont vous êtes l'utilisateur, pas le produit.</p>
 
  <form class="search-wrap" id="searchForm">
+  <div class="search-anchor" id="searchAnchor">
   <div class="searchbox">
    <input id="searchInput" type="search" maxlength="200" placeholder="Que souhaites-tu découvrir ?" autocomplete="off" aria-label="Rechercher sur le Web" aria-autocomplete="list" aria-controls="searchSuggestions">
    <button class="search-submit" type="submit" aria-label="Lancer la recherche">⌕</button>
+  </div>
+
+  <div class="suggestions" id="searchSuggestions" role="listbox" aria-label="Suggestions de recherche"></div>
   </div>
 
   <!-- Vérification humaine Cloudflare -->
@@ -335,7 +419,6 @@ html[data-theme="dark"] .search-overlay{background:rgba(17,17,24,.97)}
    </p>
   </div>
 
-  <div class="suggestions" id="searchSuggestions" role="listbox" aria-label="Suggestions de recherche"></div>
  </form>
 
  <div class="search-progress" id="searchProgress" aria-hidden="true"><span></span></div>
@@ -346,6 +429,12 @@ html[data-theme="dark"] .search-overlay{background:rgba(17,17,24,.97)}
   <button class="hint" data-query="Découvertes technologiques">Technologie</button>
   <button class="hint" data-query="Culture et patrimoine">Culture</button>
  </div>
+
+ <ul class="trust-strip" aria-label="Points clés de R.R">
+  <li><span aria-hidden="true">✓</span> Recherche libre, sans compte</li>
+  <li><span aria-hidden="true">✓</span> Résultats textuels et liens vers les sources</li>
+  <li><span aria-hidden="true">✓</span> Vérification humaine Cloudflare</li>
+ </ul>
 
  <div class="hero-foot">Écris une question : R.R te proposera des mots-clés et des pistes pour aller plus loin.</div>
 </section>
@@ -471,7 +560,7 @@ html[data-theme="dark"] .search-overlay{background:rgba(17,17,24,.97)}
 
 </main>
 
-<footer class="footer">R.R · Rechercher autrement</footer>
+<footer class="footer"><strong>R.R</strong> · Rechercher autrement<span class="footer-sub">Le moteur de recherche dont vous êtes l’utilisateur, pas le produit.</span></footer>
 
 <div class="modal-backdrop" id="authBackdrop" role="dialog" aria-modal="true" aria-labelledby="authTitle">
  <div class="modal">
@@ -738,6 +827,39 @@ function normalizeSuggestionText(value){
   .toLocaleLowerCase("fr");
 }
 
+function addSuggestionBar(panel){
+ const bar=document.createElement("div");
+ bar.className="suggestion-bar";
+
+ const label=document.createElement("span");
+ label.textContent="Suggestions";
+
+ const close=document.createElement("button");
+ close.type="button";
+ close.className="suggestion-close";
+ close.textContent="Fermer ✕";
+ close.setAttribute("aria-label","Fermer les suggestions");
+ close.addEventListener("click",()=>{
+  panel.classList.remove("open");
+  $("searchInput").blur();
+ });
+
+ bar.append(label,close);
+ panel.appendChild(bar);
+}
+
+function fitSuggestionPanel(){
+ const panel=$("searchSuggestions");
+ if(!panel||!panel.classList.contains("open"))return;
+
+ const vv=window.visualViewport;
+ const viewH=vv?vv.height:window.innerHeight;
+ const top=panel.getBoundingClientRect().top-(vv?vv.offsetTop:0);
+ const room=viewH-top-12;
+
+ panel.style.setProperty("--sugg-max",Math.max(190,Math.min(room,520))+"px");
+}
+
 function addSuggestionHeading(panel,text){
  const h=document.createElement("div");
  h.className="suggestion-heading";
@@ -879,6 +1001,7 @@ async function renderSuggestions(value=""){
  }
 
  panel.replaceChildren();
+ addSuggestionBar(panel);
 
  if(!query){
   addSuggestionHeading(panel,"Quelques pistes pour commencer");
@@ -914,7 +1037,8 @@ async function renderSuggestions(value=""){
   }
  }
 
- if(!panel.children.length){
+
+ if(panel.children.length<=1){
   const empty=document.createElement("div");
   empty.className="suggestion-empty";
   empty.textContent="Continue ta phrase : R.R cherchera des pistes associées.";
@@ -922,6 +1046,7 @@ async function renderSuggestions(value=""){
  }
 
  panel.classList.toggle("open",document.activeElement===$("searchInput"));
+ fitSuggestionPanel();
 }
 
 function scheduleSuggestions(value){
@@ -939,10 +1064,44 @@ $("searchInput").addEventListener("keydown",e=>{
 
  if(e.key==="ArrowDown"&&panel.classList.contains("open")){
   e.preventDefault();
-  const first=panel.querySelector("button");
+  const first=panel.querySelector(".suggestion-chip,.suggestion-row");
   if(first)first.focus();
  }
 });
+
+$("searchSuggestions").addEventListener("keydown",e=>{
+ const panel=e.currentTarget;
+ const items=[...panel.querySelectorAll(".suggestion-chip,.suggestion-row")];
+ const i=items.indexOf(document.activeElement);
+
+ if(e.key==="ArrowDown"||e.key==="ArrowRight"){
+  e.preventDefault();
+  (items[i+1]||items[0])?.focus();
+ }else if(e.key==="ArrowUp"||e.key==="ArrowLeft"){
+  e.preventDefault();
+  if(i<=0)$("searchInput").focus();
+  else items[i-1].focus();
+ }else if(e.key==="Escape"){
+  panel.classList.remove("open");
+ }
+});
+
+/* Tablette : on remonte la barre de recherche quand le clavier s'ouvre,
+   pour que les suggestions restent visibles au-dessus du clavier. */
+$("searchInput").addEventListener("focus",()=>{
+ if(!window.matchMedia("(pointer:coarse),(max-width:1100px)").matches)return;
+ setTimeout(()=>{
+  document.querySelector(".searchbox")
+   ?.scrollIntoView({behavior:"smooth",block:"start"});
+  setTimeout(fitSuggestionPanel,350);
+ },250);
+});
+
+if(window.visualViewport){
+ window.visualViewport.addEventListener("resize",fitSuggestionPanel);
+ window.visualViewport.addEventListener("scroll",fitSuggestionPanel);
+}
+window.addEventListener("resize",fitSuggestionPanel);
 
 document.addEventListener("click",e=>{
  if(!$("searchForm").contains(e.target)){
